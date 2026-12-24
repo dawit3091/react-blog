@@ -1,0 +1,20 @@
+body {
+     margin: 0;
+      font-family: system-ui, sans-serif;
+     }
+main { 
+    max-width: 700px; 
+    margin: 0 auto;
+     padding: 1rem; }
+.navbar { display: flex;
+     gap: 0.5rem;
+      padding: 1rem; 
+     background: #eee; }
+.navbar a { 
+    text-decoration: none;
+     color: #222; 
+     padding: 0.4rem 0.8rem;
+      border-radius: 6px; }
+.navbar a.active {
+     background: #222; 
+     color: white; }
