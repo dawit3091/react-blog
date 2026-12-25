@@ -2,7 +2,7 @@
 
 A multi-page blog app where you can read posts, open one, and publish your own.
 
-**Live demo:** <your-vercel-url>
+
 
 ## Features
 
