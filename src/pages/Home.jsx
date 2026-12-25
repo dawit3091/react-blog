@@ -1,8 +1,8 @@
 import PostCard from '../components/PostCard.jsx';
 
 function Home({ posts, loading, error }) {
-  if (loading) return <p>Loading posts...</p>;
-  if (error) return <p>Something went wrong: {error}</p>;
+  if (loading && posts.length === 0) return <p>Loading posts...</p>;
+  if (error && posts.length === 0) return <p>Something went wrong: {error}</p>;
   if (posts.length === 0) return <p>No posts yet.</p>;
 
   return (

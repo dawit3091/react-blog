@@ -16,6 +16,10 @@ const [posts, setPosts] = useState([]);
 const [loading, setLoading] = useState(true);
 const [error, setError] = useState('');
 
+function addPost(post) {
+  setPosts((prev) => [post, ...prev]);
+}
+
 useEffect(() => {
   const controller = new AbortController();
 
@@ -25,7 +29,8 @@ useEffect(() => {
         signal: controller.signal,
       });
       if (!res.ok) throw new Error(`Request failed (${res.status})`);
-      setPosts(await res.json());
+      const data = await res.json();
+      setPosts((prev) => [...prev, ...data]);
       setLoading(false);
     } catch (err) {
       if (err.name === 'AbortError') return;
@@ -39,14 +44,17 @@ useEffect(() => {
 }, []);
 
 
+
+
   return (
     <>
     <Navbar />
     <main>
       <Routes>
         <Route path="/" element={<Home posts={posts} loading={loading} error={error} />} />      
-        <Route path="/posts/:id" element={<PostDetail posts={posts} />} />        <Route path="/new" element={<NewPost />} />
-        <Route path="/about" element={<About />} />
+        <Route path="/posts/:id" element={<PostDetail posts={posts} />} />      
+        <Route path="/new" element={<NewPost addPost={addPost} />} />      
+          <Route path="/about" element={<About />} />
         <Route path="*" element={<NotFound />} />
     </Routes>
     </main>
