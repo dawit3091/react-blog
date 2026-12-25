@@ -25,12 +25,11 @@ useEffect(() => {
 
   async function loadPosts() {
     try {
-      const res = await fetch('https://jsonplaceholder.typicode.com/posts?_limit=10', {
-        signal: controller.signal,
+     const res = await fetch('https://dummyjson.com/posts?limit=10', {        signal: controller.signal,
       });
       if (!res.ok) throw new Error(`Request failed (${res.status})`);
-      const data = await res.json();
-      setPosts((prev) => [...prev, ...data]);
+     const data = await res.json();
+     setPosts((prev) => [...prev, ...data.posts]);
       setLoading(false);
     } catch (err) {
       if (err.name === 'AbortError') return;

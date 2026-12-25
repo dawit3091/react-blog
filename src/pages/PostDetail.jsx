@@ -12,7 +12,7 @@ function PostDetail({ posts }) {
 
     async function loadPost() {
       try {
-        const res = await fetch(`https://jsonplaceholder.typicode.com/posts/${id}`, {
+        const res = await fetch(`https://dummyjson.com/posts/${id}`, {
           signal: controller.signal,
         });
         if (!res.ok) throw new Error('Post not found');
